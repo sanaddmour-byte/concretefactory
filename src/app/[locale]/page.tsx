@@ -43,13 +43,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const caps = t.raw("c1.caps") as string[];
   const raw: StageStep[] = [
     { id: "r1", caption: caps[0], media: image("exposed-aggregate-marble-mix-01", l, { zoom: { from: 1.3, to: 1 } }) },
-    { id: "r2", caption: caps[1], media: image("terrazzo-grey-multicolour-01", l, { zoom: { from: 1.15, to: 1 } }) },
+    { id: "r2", caption: caps[1], media: image("samples-colour-range-01", l, { zoom: { from: 1.1, to: 1 } }) },
     { id: "r3", caption: caps[2], media: image("materials-steel-fibers-loose-01", l, { zoom: { from: 1.15, to: 1 } }) },
   ];
 
   // Chapter 2: the craft (photos come from different projects; the note says so)
   const cs = t.raw("c2.steps") as { t: string; c: string }[];
-  const craftPhotos: PhotoId[] = ["industrial-slab-night-trowel-01", "process-stamping-herringbone-01", "process-stamping-tamping-01", "process-stamping-mat-lift-01", "stamped-herringbone-sealed-01"];
+  const craftPhotos: PhotoId[] = ["industrial-floor-power-trowel-01", "process-stamping-herringbone-01", "process-stamping-tamping-01", "process-stamping-mat-lift-01", "stamped-herringbone-sealed-01"];
   const craft: StageStep[] = cs.map((s, i) => ({ id: `c${i}`, title: s.t, caption: s.c, media: image(craftPhotos[i], l) }));
 
   // Chapter 3: patterns, named by the client's finish data
@@ -89,7 +89,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   // Chapter 8: our story, told by what we do. 2018 is the only dated entry; no workshop or showroom imagery exists, so none is shown.
   const te = t.raw("c8.entries") as { l: string; t: string; x: string }[];
-  const tlPhotos: (PhotoId | null)[] = [null, "stamped-plaza-palms-curve-01", "industrial-floor-power-trowel-01", "industrial-polished-hall-02", "firepit-recessed-seating-02"];
+  const tlPhotos: (PhotoId | null)[] = [null, "stamped-plaza-palms-curve-01", "industrial-groundwork-membrane-01", "industrial-polished-hall-02", "firepit-recessed-seating-02"];
   tlPhotos[3] = "industrial-polished-hall-02";
   const entries: TimelineEntry[] = te.map((e, i) => ({ id: `t${i}`, label: e.l, title: e.t, text: e.x, media: tlPhotos[i] ? image(tlPhotos[i]!, l, { focal: i === 4 ? "50% 70%" : "50% 50%" }) : null }));
 
