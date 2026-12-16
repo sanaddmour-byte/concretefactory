@@ -12,6 +12,11 @@ export type ProjectCard = {
 };
 type Opt = { value: string; label: string };
 
+/** Tag colour by kind of work (brand rules): blue = interior surfaces, olive = outdoor and landscape, maroon = bespoke pieces. */
+const INTERIOR = new Set(["industrial-floors", "interior-floors", "terrazzo"]);
+const OUTDOOR = new Set(["stamped-concrete", "exposed-aggregate", "fire-pits-seating"]);
+const tagTone = (services: string[]) => (services.some((x) => INTERIOR.has(x)) ? "bg-blue" : services.some((x) => OUTDOOR.has(x)) ? "bg-olive-600" : "bg-maroon");
+
 function Chips({ label, value, options, onChange }: { label: string; value: string; options: Opt[]; onChange: (v: string) => void }) {
   return (
     <div role="group" aria-label={label} className="flex flex-wrap items-center gap-2">
@@ -74,8 +79,9 @@ export function ProjectsBrowser({ items, serviceOpts, sectorOpts, cityOpts }: { 
                       <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" placeholder="blur" blurDataURL={p.blur} style={{ objectPosition: p.focal }} className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105" />
                     </span>
                   </ViewTransition>
-                  <span className="mt-3 block text-xl font-semibold text-n-900">{p.title}</span>
-                  <span className="mt-1 block text-sm text-n-600">{[p.city, ...p.serviceNames].filter(Boolean).join(" · ")}</span>
+                  <span className={`label-caps mt-3 inline-block rounded-control px-2 py-1 text-xs text-n-50 ${tagTone(p.services)}`}>{p.serviceNames[0]}</span>
+                  <span className="mt-2 block text-xl font-semibold text-n-900">{p.title}</span>
+                  <span className="mt-1 block text-sm text-n-600">{[p.city, ...p.serviceNames.slice(1)].filter(Boolean).join(" · ")}</span>
                 </Link>
               </ViewTransition>
             </li>

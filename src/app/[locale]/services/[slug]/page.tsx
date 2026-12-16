@@ -79,7 +79,7 @@ export default async function ServicePage({ params }: Props) {
       {stages.length > 0 ? (
         <section className={dark ? "on-dark pt-16 md:pt-24" : "pt-16 md:pt-24"} aria-labelledby="proc-h">
           <h2 id="proc-h" className="display container-page reveal text-3xl md:text-5xl">{t("processTitle")}</h2>
-          <PinnedStage steps={stages} label={t("processTitle")} pin={{ desktop: 80 * stages.length, mobile: 55 * stages.length }} />
+          <PinnedStage steps={stages} label={t("processTitle")} pin={{ desktop: Math.min(200, 80 * stages.length), mobile: Math.min(200, 55 * stages.length) }} />
           {c.storyCaption && <p className={`container-page pb-4 text-sm ${dark ? "text-n-400" : "text-n-600"}`}>{c.storyCaption}</p>}
         </section>
       ) : (

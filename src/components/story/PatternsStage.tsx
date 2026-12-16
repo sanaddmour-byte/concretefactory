@@ -31,7 +31,7 @@ export function PatternsStage({ title, intro, items, label }: { title: string; i
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
-        trigger: el, start: "top top", end: `+=${desktop ? 350 : 150}%`, pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true,
+        trigger: el, start: "top top", end: `+=${desktop ? 200 : 150}%`, pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: (self) => {
           const t = self.progress * n; // 0..n
           const idx = Math.min(chips.length - 1, Math.max(-1, Math.floor(t - 1)));

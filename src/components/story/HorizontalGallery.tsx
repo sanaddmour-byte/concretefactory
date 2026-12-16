@@ -25,7 +25,7 @@ export function HorizontalGallery({ title, cards, label, cta }: { title: string;
     const dist = () => Math.max(0, track.scrollWidth - scroller.clientWidth);
     gsap.fromTo(track, { x: 0 }, {
       x: () => (rtl ? dist() : -dist()), ease: "none",
-      scrollTrigger: { trigger: el, start: "top top", end: () => `+=${Math.round(dist() * 1.1)}`, pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: el, start: "top top", end: () => `+=${Math.round(Math.min(dist() * 1.1, innerHeight * 2))}`, pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true },
     });
     return () => { el.classList.remove("is-pinned"); gsap.set(track, { clearProps: "all" }); };
   }, [cards.length]);

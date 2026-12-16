@@ -12,6 +12,7 @@ export function ChapterRail() {
   const t = useTranslations("story");
   const [items, setItems] = useState<Item[]>([]);
   const [active, setActive] = useState("");
+  const [hidden, setHidden] = useState(false); // the rail steps aside over the FAQ and the footer so it never covers their content
 
   useEffect(() => {
     const list = [...document.querySelectorAll<HTMLElement>("[data-chapter]")].map((e) => ({ id: e.id, n: Number(e.dataset.n), title: e.dataset.title ?? "", theme: e.dataset.theme ?? "light" }));
@@ -20,6 +21,9 @@ export function ChapterRail() {
       for (const e of entries) if (e.isIntersecting) setActive((e.target as HTMLElement).id);
     }, { rootMargin: "-45% 0px -50% 0px" });
     list.forEach((c) => { const el = document.getElementById(c.id); if (el) io.observe(el); });
+    const over = new Set<Element>();
+    const hide = new IntersectionObserver((es) => { for (const e of es) e.isIntersecting ? over.add(e.target) : over.delete(e.target); setHidden(over.size > 0); }, { rootMargin: "0px -0px 0px 0px" });
+    document.querySelectorAll("footer, [id^='faq'], #faq").forEach((el) => hide.observe(el));
     // Pins shift positions once GSAP activates: re-land on the chapter named in the URL
     let off = false;
     (async () => {
@@ -28,7 +32,7 @@ export function ChapterRail() {
       ScrollTrigger.refresh();
       if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
     })();
-    return () => { off = true; io.disconnect(); };
+    return () => { off = true; io.disconnect(); hide.disconnect(); };
   }, []);
 
   const cur = items.find((i) => i.id === active);
@@ -36,7 +40,7 @@ export function ChapterRail() {
     <>
       <div className="story-top-progress" aria-hidden />
       {items.length > 0 && (
-        <nav aria-label={t("rail")} className="chapter-rail">
+        <nav aria-label={t("rail")} className={cn("chapter-rail", hidden && "is-hidden")}>
           <ol>
             {items.map((c) => (
               <li key={c.id}>

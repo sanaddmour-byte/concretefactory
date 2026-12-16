@@ -29,8 +29,8 @@ export function MobileBar({ quote, whatsapp, call, whatsappHref, telHref }: Prop
       inert={!visible}
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-n-200 bg-n-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur transition-transform duration-200 lg:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
     >
-      <div className="grid grid-cols-[1.4fr_1fr_1fr] items-center gap-2 p-2">
-        <Link href="/quote" className={buttonClass("primary", "w-full px-2 text-xs")}>
+      <div className="grid grid-cols-[1.9fr_1fr_1fr] items-center gap-2 p-2">
+        <Link href="/quote" className={buttonClass("primary", "w-full whitespace-nowrap px-2 text-xs")}>
           <FileText size={18} strokeWidth={1.5} aria-hidden /> {quote}
         </Link>
         <a href={whatsappHref} className={item} rel="noopener">

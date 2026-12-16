@@ -28,7 +28,7 @@ export function WallStage({ media, callouts, label }: { media: ResolvedImage; ca
     const tl = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
-        trigger: el, start: "top top", end: `+=${desktop ? 260 : 190}%`, pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true,
+        trigger: el, start: "top top", end: `+=${desktop ? 200 : 190}%`, pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: (self) => {
           const idx = Math.min(n - 1, Math.floor(self.progress * n));
           notes.forEach((nt, i) => nt.classList.toggle("is-on", i === idx));

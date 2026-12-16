@@ -53,7 +53,7 @@ html[lang="ar"] .pcap-title { text-transform: none; letter-spacing: 0; font-weig
 }
 
 /* Chapter rail: inline-end side (mirrors in RTL); hidden on mobile where a thin progress bar is used */
-.chapter-rail { position: fixed; inset-inline-end: 6px; inset-block-start: 50%; transform: translateY(-50%); z-index: 35; display: none; }
+.chapter-rail { transition: opacity 200ms; position: fixed; inset-inline-end: 6px; inset-block-start: 50%; transform: translateY(-50%); z-index: 35; display: none; }
 .chapter-rail ol { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .chapter-rail-link { color: var(--n-700); display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-block-size: 28px; padding-inline: 8px; border-radius: 6px; color: var(--n-700); text-decoration: none; font-family: var(--font-display); }
 .chapter-rail-title { max-inline-size: 0; overflow: hidden; white-space: nowrap; opacity: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; transition: max-inline-size 250ms var(--ease-out), opacity 200ms; }
@@ -67,6 +67,7 @@ html[lang="ar"] .chapter-rail-title { text-transform: none; letter-spacing: 0; }
 .chapter-rail-link:not(.is-active) .chapter-rail-num { opacity: 0.9; font-weight: 500; }
 .chapter-rail-link.on-dark-rail:not(.is-active) .chapter-rail-num { text-shadow: 0 1px 6px rgb(0 0 0 / 0.5); }
 .chapter-rail-link.on-dark-rail.is-active .chapter-rail-num { color: var(--ember); }
+.chapter-rail.is-hidden { opacity: 0; pointer-events: none; }
 @media (min-width: 768px) { .chapter-rail { display: block; } }
 
 .story-top-progress { position: fixed; inset-inline: 0; inset-block-start: 0; z-index: 60; block-size: 3px; background: var(--maroon); transform-origin: left center; transform: scaleX(0); }
@@ -118,8 +119,8 @@ html[lang="ar"] .opening-copy h1 { max-inline-size: 16ch; }
 .pat.is-pinned .pat-fig figcaption { position: absolute; inset-inline: 0; inset-block-end: 0; margin: 0; padding: 40px 16px 16px; background: linear-gradient(to top, rgb(35 35 34 / 0.85), rgb(35 35 34 / 0)); color: var(--n-50); font-size: 18px; }
 .pat.is-pinned .pat-num { color: var(--ember); }
 .pat.is-pinned .pat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
-.pat-chip { padding: 8px 14px; border: 1px solid var(--olive-200); border-radius: var(--radius-control); background: var(--olive-50); color: var(--olive-700); transition: background-color 200ms, color 200ms; }
-.pat-chip.is-on { background: var(--maroon); border-color: var(--maroon); color: var(--n-50); }
+.pat-chip { padding: 4px 0; margin-inline-end: 14px; border: 0; border-block-end: 2px solid transparent; background: none; color: var(--n-600); transition: color 200ms, border-color 200ms; }
+.pat-chip.is-on { border-color: var(--maroon); color: var(--n-900); }
 @media (min-width: 768px) { .pat.is-pinned .pat-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; } }
 @media (max-width: 767px) { .pat.is-pinned .pat-grid { grid-template-rows: auto minmax(0, 1fr); gap: 12px; } .pat.is-pinned .headline-xl { font-size: clamp(30px, 9vw, 44px); } .pat.is-pinned .pat-chips { margin-top: 12px; } }
 
@@ -144,10 +145,9 @@ html[lang="ar"] .opening-copy h1 { max-inline-size: 16ch; }
 html[lang="ar"] .bridge-text { font-weight: 400; line-height: 1.55; letter-spacing: 0; }
 .on-dark .bridge-text { color: var(--n-200); }
 .bg-n-50 .bridge-text { color: var(--n-700); }
-.bridge-to-light, .bridge-to-dark { padding-block-end: 220px; }
-.bridge-to-light::after, .bridge-to-dark::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 180px; pointer-events: none; }
-.bridge-to-light::after { background: linear-gradient(to bottom, var(--n-900), var(--n-50)); }
-.bridge-to-dark::after { background: linear-gradient(to bottom, var(--n-50), var(--n-900)); }
+.bridge-to-light, .bridge-to-dark { padding-block-end: 96px; }
+.bridge-to-light::after, .bridge-to-dark::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 3px; background: var(--olive-600); pointer-events: none; }
+.on-dark.bridge-to-light::after, .bridge-to-light.on-dark::after { background: var(--olive-dark); }
 
 /* ---------- Scroll cue on the opening ---------- */
 .scroll-cue { display: inline-flex; align-items: center; gap: 10px; margin-block-start: 28px; color: var(--n-300); font-size: 14px; }

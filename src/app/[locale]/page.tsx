@@ -107,7 +107,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Eyebrow>{t("c1.eyebrow")}</Eyebrow>
           <div className="container-page pb-10"><LineReveal className="headline-xl display">{t("c1.title")}</LineReveal></div>
         </div>
-        <PinnedStage steps={raw} label={t("c1.group")} pin={{ desktop: 300, mobile: 210 }} />
+        <PinnedStage steps={raw} label={t("c1.group")} pin={{ desktop: 200, mobile: 200 }} />
         <ChapterLink href="/services/exposed-aggregate">{t("c1.link")}</ChapterLink>
         <Bridge to="light">{t("c1.bridge")}</Bridge>
       </Chapter>
@@ -117,7 +117,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Eyebrow>{t("c2.eyebrow")}</Eyebrow>
           <div className="container-page pb-10"><LineReveal className="headline-xl display">{t("c2.title")}</LineReveal></div>
         </div>
-        <PinnedStage steps={craft} transition="wipe" counter label={t("c2.group")} pin={{ desktop: 500, mobile: 320 }} />
+        <PinnedStage steps={craft} transition="wipe" counter label={t("c2.group")} pin={{ desktop: 200, mobile: 200 }} />
         <p className="container-page pt-4 text-sm text-n-600">{t("c2.note")}</p>
         <ChapterLink href="/services/stamped-concrete">{t("c2.link")}</ChapterLink>
         <Bridge>{t("c2.bridge")}</Bridge>
@@ -149,7 +149,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Chapter id="industrial" n={6} title={t("c6.nav")} theme="dark">
         <Eyebrow>{t("c6.eyebrow")}</Eyebrow>
         <div className="container-page pb-10"><LineReveal className="headline-xl display">{t("c6.title")}</LineReveal></div>
-        <PinnedStage steps={industrialSteps} label={t("c6.group")} pin={{ desktop: 240, mobile: 170 }} />
+        <PinnedStage steps={industrialSteps} label={t("c6.group")} pin={{ desktop: 200, mobile: 170 }} />
         <IndustrialClose locale={l} />
         <ChapterLink href="/services/industrial-floors">{t("c6.link")}</ChapterLink>
         <Bridge to="light">{t("c6.bridge")}</Bridge>
