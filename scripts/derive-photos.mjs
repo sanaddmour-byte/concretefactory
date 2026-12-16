@@ -10,6 +10,9 @@ const derived = [
   { from: "terrazzo-grey-pink-large-chip-01", id: "terrazzo-grey-pink-portrait-01", crop: { left: 525, top: 0, width: 1300, height: 2350 }, service: "terrazzo", role: "texture/swatch",
     alt: { en: "Grey terrazzo with large Aqaba granite stone chips", ar: "تيرازو رمادي برقائق حجرية كبيرة من جرانيت العقبة" },
     notes: "Portrait cut of terrazzo-grey-pink-large-chip-01 (1300x2350, native resolution) for phones: stays sharp at full height without upscaling." },
+  { from: "stamped-compass-rose-medallion-01", id: "stamped-compass-rose-crop-01", crop: { left: 267, top: 440, width: 1360, height: 920 }, service: "stamped-concrete", role: "project",
+    alt: { en: "Compass-rose medallion in grey and sand stamped concrete, seen from a low angle", ar: "ميدالية بوصلة بتصميم وردة الرياح بالخرسانة المطبوعة باللونين الرمادي والرملي من زاوية منخفضة" },
+    notes: "Cut from stamped-compass-rose-medallion-01: keeps the medallion and the stamped border, drops the car, villa and entrance door. True colour." },
 ];
 for (const d of derived) {
   const src = m.find((e) => e.file.endsWith(`/${d.from}.jpg`)); if (!src) throw new Error("missing " + d.from);

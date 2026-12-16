@@ -18,7 +18,7 @@ export async function FeaturedProject({ locale }: { locale: Locale }) {
             <Photo id="stamped-cobblestone-fan-driveway-01" locale={locale} fill sizes="(min-width: 1024px) 420px, 90vw" className="layer-slow" focal="50% 70%" />
           </div>
           <div className="layer-fast absolute bottom-0 end-0 w-[58%] overflow-hidden rounded-card border-4 border-olive-50 bg-n-200 shadow-[0_16px_32px_-16px_rgb(0_0_0/0.35)] lg:w-[52%]">
-            <Photo id="stamped-compass-rose-medallion-01" locale={locale} sizes="(min-width: 1024px) 300px, 50vw" />
+            <Photo id="stamped-compass-rose-crop-01" locale={locale} sizes="(min-width: 1024px) 300px, 50vw" />
           </div>
         </div>
 

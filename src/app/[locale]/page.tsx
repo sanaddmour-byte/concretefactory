@@ -44,7 +44,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const raw: StageStep[] = [
     { id: "r1", caption: caps[0], media: image("exposed-aggregate-marble-mix-01", l, { zoom: { from: 1.3, to: 1 } }) },
     { id: "r2", caption: caps[1], media: image("samples-colour-range-01", l, { zoom: { from: 1.1, to: 1 } }) },
-    { id: "r3", caption: caps[2], media: image("materials-steel-fibers-loose-01", l, { zoom: { from: 1.15, to: 1 } }) },
+    { id: "r3", caption: caps[2], media: image("materials-steel-fibers-glued-01", l, { zoom: { from: 1.05, to: 1 } }) },
   ];
 
   // Chapter 2: the craft (photos come from different projects; the note says so)
@@ -60,13 +60,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   };
   const patterns: PatternItem[] = [
     pat("ST-BRK-01"), pat("ST-ASL-01"), pat("ST-EUF-01"),
-    { id: "compass", chip: t("c3.compassChip"), caption: t("c3.compass"), media: image("stamped-compass-rose-medallion-01", l), rotate: 12 },
+    { id: "compass", chip: t("c3.compassChip"), caption: t("c3.compass"), media: image("stamped-compass-rose-crop-01", l) },
   ];
 
   // Chapter 4: kitchens, sinks, fire pits (the sink card appears in development only until a photo exists)
   const cards = t.raw("c4.cards") as { t: string; l: string }[];
   const gallery: GalleryCard[] = [
-    { id: "g1", title: cards[0].t, line: cards[0].l, href: "/services/countertops", media: image("countertop-waterfall-island-01", l, { focal: "50% 55%" }) },
+    { id: "g1", title: cards[0].t, line: cards[0].l, href: "/services/countertops", media: image("countertop-waterfall-bar-grey-01", l, { focal: "50% 55%" }) },
     { id: "g2", title: cards[1].t, line: cards[1].l, href: "/services/countertops", media: image("countertop-island-sink-cutout-01", l, { focal: "50% 55%" }) }, // a sink cut-out in a countertop; no basin photo exists yet
     { id: "g3", title: cards[2].t, line: cards[2].l, href: "/services/fire-pits-seating", media: image("firepit-recessed-seating-02", l, { focal: "50% 70%" }) }, // context
     { id: "g4", title: cards[3].t, line: cards[3].l, href: "/services/fire-pits-seating", media: image("firepit-recessed-seating-01", l, { focal: "50% 60%" }) }, // detail
@@ -83,7 +83,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Chapter 6: reinforcement, then a finished floor
   const ic = t.raw("c6.caps") as string[];
   const industrialSteps: StageStep[] = [
-    { id: "i1", caption: ic[0], media: image("materials-steel-fibers-glued-01", l, { zoom: { from: 1.2, to: 1 } }) },
+    { id: "i1", caption: ic[0], media: image("materials-steel-fibers-loose-01", l, { zoom: { from: 1.1, to: 1 } }) },
     { id: "i2", caption: ic[1], media: image("industrial-polished-hall-02", l, { focal: "50% 60%", focalMobile: "50% 72%", zoom: { from: 1.15, to: 1 } }) },
   ];
 

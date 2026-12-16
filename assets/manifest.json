@@ -543,7 +543,7 @@
       "en": "Crew power-trowelling a fresh industrial concrete slab with a mountain behind",
       "ar": "فريق ينعّم بلاطة خرسانية صناعية طازجة بالهليكوبتر مع جبل في الخلفية"
     },
-    "notes": "HELD (not published): workers' faces are visible. Publish only after the client confirms the crew has agreed to appear. Workers' faces are visible: CONFIRM the crew has agreed to appear on the website. Safety gear and equipment visible; no company branding.",
+    "notes": "HELD (not published): workers' faces are visible. Publish only after the client confirms the crew has agreed to appear. HELD (not published): workers' faces are visible. Publish only after the client confirms the crew has agreed to appear. Workers' faces are visible: CONFIRM the crew has agreed to appear on the website. Safety gear and equipment visible; no company branding.",
     "public": false
   },
   {
@@ -714,5 +714,18 @@
       "ar": "تيرازو رمادي برقائق حجرية كبيرة من جرانيت العقبة"
     },
     "notes": "Portrait cut of terrazzo-grey-pink-large-chip-01 (1300x2350, native resolution) for phones: stays sharp at full height without upscaling."
+  },
+  {
+    "file": "assets/photos/stamped-compass-rose-crop-01.jpg",
+    "service": "stamped-concrete",
+    "role": "project",
+    "width": 1360,
+    "height": 920,
+    "orientation": "landscape",
+    "alt": {
+      "en": "Compass-rose medallion in grey and sand stamped concrete, seen from a low angle",
+      "ar": "ميدالية بوصلة بتصميم وردة الرياح بالخرسانة المطبوعة باللونين الرمادي والرملي من زاوية منخفضة"
+    },
+    "notes": "Cut from stamped-compass-rose-medallion-01: keeps the medallion and the stamped border, drops the car, villa and entrance door. True colour."
   }
 ]
