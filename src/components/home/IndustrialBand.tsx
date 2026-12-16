@@ -15,7 +15,7 @@ export async function IndustrialBand({ locale }: { locale: Locale }) {
       <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <div className="reveal">
           <p className="flex items-center gap-3 text-sm font-medium uppercase tracking-widest text-olive-dark">
-            <span aria-hidden className="h-0.5 w-8 bg-yellow" />
+            <span aria-hidden className="h-0.5 w-8 bg-ember" />
             {t("kicker")}
           </p>
           <h2 id="ind-h" className="display mt-4 text-3xl md:text-5xl">{t("title")}</h2>

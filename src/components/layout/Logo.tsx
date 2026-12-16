@@ -4,14 +4,13 @@ import { site } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
 
 /**
- * Brand lockup: the supplied roundel (double ring + mixer, kept intact) beside a live wordmark.
- * The wordmark repeats the name because the text inside the roundel is too small to read at header size.
+ * Brand lockup B: the small seal (double ring + mixer, name removed) beside a live wordmark. The full emblem is used only when `large`.
  */
 export function Logo({ locale, label, tone = "light", large = false }: { locale: Locale; label: string; tone?: "light" | "dark"; large?: boolean }) {
   return (
     <Link href="/" aria-label={label} className="inline-flex min-h-11 items-center gap-2 sm:gap-3">
       <Image
-        src={tone === "dark" ? "/brand/logo-roundel-light.png" : "/brand/logo-roundel.png"}
+        src={`/brand/logo-${large ? "roundel" : "seal"}${tone === "dark" ? "-light" : ""}.png`}
         alt=""
         width={650}
         height={650}

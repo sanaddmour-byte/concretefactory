@@ -28,7 +28,7 @@ export default function SamplesUI({ codes, query, toast, onClear, onUndo }: { co
           <div key={toast.id} className="pointer-events-auto flex items-center gap-4 rounded-control bg-n-900 px-4 py-3 text-n-50 shadow-[0_12px_24px_-12px_rgb(0_0_0/0.5)]">
             <span>{toast.text}</span>
             {toast.undo && (
-              <button type="button" onClick={onUndo} className="min-h-11 font-medium text-yellow underline underline-offset-4">{t("undo")}</button>
+              <button type="button" onClick={onUndo} className="min-h-11 font-medium text-ember underline underline-offset-4">{t("undo")}</button>
             )}
           </div>
         )}

@@ -50,7 +50,7 @@ export async function ServiceBento({ locale }: { locale: Locale }) {
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-n-950/85 via-n-950/25 to-transparent" />
               <h3 className="display text-xl leading-tight text-n-50 sm:text-2xl">{ts(`${s.slug}.name`)}</h3>
               <p className="mt-1 hidden text-sm text-n-200 sm:block">{ts(`${s.slug}.line`)}</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-yellow">
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-ember">
                 {t("view")}
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden className="rtl:-scale-x-100" />
               </span>

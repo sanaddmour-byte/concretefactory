@@ -2,31 +2,35 @@
 
 /* ---------- Design tokens (brief §5.1). Components use only these. ---------- */
 :root {
-  --n-50: #ececec;
-  --n-100: #e2e2e2;
-  --n-200: #d4d4d4;
-  --n-300: #bcbcbc;
-  --n-400: #9a9a9a;
-  --n-500: #7b7b7b;
-  --n-600: #5e5e5e;
-  --n-700: #494949;
-  --n-800: #383838;
-  --n-900: #2e2e2e;
-  --n-950: #262626;
+  --n-50: #efede8;
+  --n-100: #e5e3dd;
+  --n-200: #d6d3cc;
+  --n-300: #bdbab2;
+  --n-400: #a9a69f;
+  --n-500: #85827b;
+  --n-600: #605d57;
+  --n-700: #4a4844;
+  --n-800: #3a3936;
+  --n-900: #2b2b2a;
+  --n-950: #232322;
 
-  /* Punch: maroon, with a hint of yellow */
-  --maroon: #8a2433; /* 8.2:1 on n-50, 6.8:1 on n-200 */
-  --maroon-hover: #6e1b28;
-  --maroon-dark: #e88c96; /* on dark surfaces: 6.6:1 on n-900 */
-  --maroon-dark-hover: #f0a6ae;
-  --yellow: #e3b53a; /* decorative only on light (1.8:1); text/rings on dark and on maroon */
+  /* Brand identity palette: concrete greys carry the page, oxide maroon is the brand, kiln orange is for action only,
+     deep blue marks interior finishes and technical pages, olive marks outdoor work. */
+  --maroon: #7a2e2a; /* 8:1 on n-50 */
+  --maroon-hover: #5f2320;
+  --maroon-dark: #e39a92; /* on dark surfaces: 7:1 on n-900 */
+  --maroon-dark-hover: #edb4ad;
+  --orange: #b04e17; /* buttons and links: 5.3:1 with n-50 text */
+  --orange-hover: #8f3f11;
+  --ember: #e8905e; /* kiln orange tint for rules, numbers and labels on dark grey (5.8:1 on n-900) */
+  --blue: #1f3a4d; /* finish tags (floors, terrazzo), technical sheets */
 
   /* Olive: a visible secondary (tinted bands, chips, rules, labels). No pure white or black anywhere:
      "white" is very light grey (n-50) and "black" is dark grey (n-900). */
   --olive-50: #e5e9d2;
   --olive-100: #d8ddba;
   --olive-200: #c3caa0;
-  --olive-600: #566029; /* text: 5.7:1 on n-50 */
+  --olive-600: #5e6638; /* brand olive; text: 5.2:1 on n-50 */
   --olive-700: #434b20; /* text on olive tints: 6.6:1 on olive-100 */
   --olive-dark: #b4bd78; /* on dark grey: 6.8:1 on n-900 */
 
@@ -74,7 +78,10 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .dis
   --color-maroon-hover: var(--maroon-hover);
   --color-maroon-dark: var(--maroon-dark);
   --color-maroon-dark-hover: var(--maroon-dark-hover);
-  --color-yellow: var(--yellow);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-ember: var(--ember);
+  --color-blue: var(--blue);
   --color-olive-50: var(--olive-50);
   --color-olive-100: var(--olive-100);
   --color-olive-200: var(--olive-200);
@@ -167,7 +174,7 @@ html[lang="ar"] .headline-xl { font-size: clamp(34px, 6vw, 102px); line-height: 
   outline-offset: 2px;
   border-radius: var(--radius-control);
 }
-.on-dark :focus-visible { outline-color: var(--yellow); }
+.on-dark :focus-visible { outline-color: var(--ember); }
 
 /* Dark surfaces (industrial band, footer) flip tokens locally */
 .on-dark {
@@ -235,7 +242,7 @@ html[lang="ar"] .headline-xl { font-size: clamp(34px, 6vw, 102px); line-height: 
 .story-stage { display: grid; gap: 24px; padding-block: 32px; }
 .story-shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-card); background: var(--n-100); }
 .story-eyebrow { display: flex; align-items: center; gap: 12px; font-size: var(--text-sm); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--olive-600); }
-.story-eyebrow > span { inline-size: 32px; block-size: 2px; background: var(--yellow); }
+.story-eyebrow > span { inline-size: 32px; block-size: 2px; background: var(--ember); }
 .story-copy h3 { margin-block-start: 12px; font-size: clamp(28px, 4.2vw, 48px); }
 .story-copy p:last-child { margin-block-start: 16px; max-inline-size: 46ch; font-size: var(--text-lg); color: var(--n-700); }
 .story-progress { display: none; }
@@ -312,7 +319,7 @@ summary::-webkit-details-marker { display: none; }
 .on-dark .story-eyebrow { color: var(--olive-dark); }
 .on-dark .story-shot { background: var(--n-800); }
 .on-dark .story-progress { background: var(--n-700); }
-.on-dark .story-progress i { background: var(--yellow); }
+.on-dark .story-progress i { background: var(--ember); }
 
 /* Diptych: the two figures slide in from opposite sides as they enter (images only) */
 @media (prefers-reduced-motion: no-preference) {

@@ -24,7 +24,7 @@ export async function FeaturedProject({ locale }: { locale: Locale }) {
 
         <div className="reveal">
           <p className="flex items-center gap-3 text-sm font-medium uppercase tracking-widest text-olive-600">
-            <span aria-hidden className="h-0.5 w-8 bg-yellow" />
+            <span aria-hidden className="h-0.5 w-8 bg-ember" />
             {t("kicker")}
           </p>
           <h2 id="featured-h" className="display mt-4 text-3xl md:text-5xl">{t("title")}</h2>

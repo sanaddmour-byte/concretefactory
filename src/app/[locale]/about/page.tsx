@@ -68,7 +68,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <ol className="mt-10 space-y-8 border-s-2 border-olive-600 ps-6">
               {milestones.map((m) => (
                 <li key={m.year + m.title.en}>
-                  <bdi className="display ltr-num text-2xl text-yellow">{m.year}</bdi>
+                  <bdi className="display ltr-num text-2xl text-ember">{m.year}</bdi>
                   <h3 className="mt-1 text-lg font-semibold">{m.title[l]}</h3>
                   <p className="mt-1 max-w-[60ch] text-n-300">{m.text[l]}</p>
                 </li>

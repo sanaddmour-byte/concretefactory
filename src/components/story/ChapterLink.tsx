@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 export function ChapterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <p className="container-page py-10">
-      <Link href={href} className="label-caps inline-flex min-h-11 items-center gap-2 underline underline-offset-8 decoration-yellow decoration-2 hover:text-maroon [.on-dark_&]:hover:text-yellow">
+      <Link href={href} className="label-caps inline-flex min-h-11 items-center gap-2 underline underline-offset-8 decoration-ember decoration-2 hover:text-maroon [.on-dark_&]:hover:text-ember">
         {children} <span aria-hidden className="rtl:-scale-x-100">→</span>
       </Link>
     </p>

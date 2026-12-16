@@ -62,7 +62,7 @@ export function OpeningStage({ media, mobileMedia, title, sub, quote, work, work
         {/* Visible from the first screen (not part of the reveal) */}
         <div className="opening-cta mt-8 flex flex-wrap items-center gap-4">
           <Link href="/quote" className={buttonClass("primary")}>{quote}</Link>
-          <Link href={workHref} className="label-caps inline-flex min-h-11 items-center underline underline-offset-8 decoration-yellow decoration-2">{work}</Link>
+          <Link href={workHref} className="label-caps inline-flex min-h-11 items-center underline underline-offset-8 decoration-ember decoration-2">{work}</Link>
         </div>
         <p className="scroll-cue" aria-hidden><i />{scroll}</p>
       </div>
