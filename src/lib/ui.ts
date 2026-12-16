@@ -15,7 +15,7 @@ export function buttonClass(variant: Variant = "primary", extra?: string) {
     display,
     padX,
     "disabled:pointer-events-none disabled:opacity-50",
-    variant === "primary" && "bg-orange text-n-50 hover:bg-orange-hover",
+    variant === "primary" && "bg-maroon text-n-50 shadow-[inset_0_-2px_0_var(--yellow)] hover:bg-maroon-hover",
     variant === "secondary" && "border border-n-300 bg-transparent text-n-900 hover:bg-n-100",
     variant === "ghost" && "text-n-800 hover:bg-n-100",
     extra,

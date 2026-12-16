@@ -44,16 +44,16 @@ const out = (n) => path.join(root, "public/brand", n);
 const mixer = { left: 165, top: 210, width: 535, height: 285 }; // mixer + diamonds, no ring/text
 const roundel = { left: 105, top: 110, width: 650, height: 650 };
 
-await rgba([43, 43, 42]).extract(roundel).png().toFile(out("logo-roundel.png"));
-await rgba([239, 237, 232]).extract(roundel).png().toFile(out("logo-roundel-light.png"));
-await rgba([43, 43, 42], 290).extract(mixer).png().toFile(out("logo-mark.png"));
-await rgba([239, 237, 232], 290).extract(mixer).png().toFile(out("logo-mark-light.png"));
+await rgba([46, 46, 46]).extract(roundel).png().toFile(out("logo-roundel.png"));
+await rgba([236, 236, 236]).extract(roundel).png().toFile(out("logo-roundel-light.png"));
+await rgba([46, 46, 46], 290).extract(mixer).png().toFile(out("logo-mark.png"));
+await rgba([236, 236, 236], 290).extract(mixer).png().toFile(out("logo-mark-light.png"));
 
-await seal([43, 43, 42]).extract(roundel).png().toFile(out("logo-seal.png"));
-await seal([239, 237, 232]).extract(roundel).png().toFile(out("logo-seal-light.png"));
+await seal([46, 46, 46]).extract(roundel).png().toFile(out("logo-seal.png"));
+await seal([236, 236, 236]).extract(roundel).png().toFile(out("logo-seal-light.png"));
 
 // Favicon / app icon: dark-grey roundel on a light-grey square (no pure black or white), 512 + 180
-const iconBase = await rgba([43, 43, 42]).extract(roundel).flatten({ background: "#d6d3cc" }).extend({ top: 40, bottom: 40, left: 40, right: 40, background: "#d6d3cc" }).png().toBuffer();
+const iconBase = await rgba([46, 46, 46]).extract(roundel).flatten({ background: "#d4d4d4" }).extend({ top: 40, bottom: 40, left: 40, right: 40, background: "#d6d3cc" }).png().toBuffer();
 await sharp(iconBase).resize(512).png().toFile(path.join(root, "src/app/icon.png"));
 await sharp(iconBase).resize(180).png().toFile(path.join(root, "src/app/apple-icon.png"));
 console.log("bg grey", bg, "brand assets written");

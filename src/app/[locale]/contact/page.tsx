@@ -24,7 +24,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const t = await getTranslations({ locale: l, namespace: "contact" });
   const c = site.contact;
   // QR generated on the server from the client's WhatsApp link (no client JavaScript), in the site's greys
-  const qr = await QRCode.toString(whatsappUrl(), { type: "svg", margin: 1, width: 220, color: { dark: "#2b2b2a", light: "#efede8" } });
+  const qr = await QRCode.toString(whatsappUrl(), { type: "svg", margin: 1, width: 220, color: { dark: "#2e2e2e", light: "#ececec" } });
   const row = "border-t border-n-300 py-4";
   const lab = "text-sm text-n-600";
   const val = "mt-1 text-lg font-medium text-n-900";

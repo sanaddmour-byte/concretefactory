@@ -19,7 +19,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export function summarise(title: string, rows: [string, string][]) {
   const text = `${title}\n\n${rows.map(([k, v]) => `${k}: ${v || "-"}`).join("\n")}\n`;
   const html = `<h2 style="font-family:sans-serif">${esc(title)}</h2><table style="font-family:sans-serif;border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#605d57;vertical-align:top">${esc(k)}</td><td style="padding:4px 0"><b>${esc(v || "-")}</b></td></tr>`)
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5e5e5e;vertical-align:top">${esc(k)}</td><td style="padding:4px 0"><b>${esc(v || "-")}</b></td></tr>`)
     .join("")}</table>`;
   return { text, html };
 }
